@@ -33,11 +33,9 @@ namespace MwcModApi
 
 		internal Tool()
 		{
-			var spannerPickFsm = GameObject
-				.Find("PLAYER/Pivot/AnimPivot/Camera/FPSCamera/2Spanner/Pick")
-				.FindFsm("PickUp");
+			var spannerPickFsm = Cache.Find("PLAYER/Pivot/AnimPivot/Camera/FPSCamera/2Spanner/Pick").FindFsm("PickUp");
 
-			GameObject ratchet = spannerPickFsm.FsmVariables.FindFsmGameObject("Ratchet").Value;
+			GameObject ratchet = spannerPickFsm.FsmVariables.FindFsmGameObject("HandRatchet").Value;
 
 			ratchetSwitch = ratchet.FindFsm("Switch").FsmVariables.FindFsmBool("Switch");
 
